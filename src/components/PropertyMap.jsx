@@ -1,4 +1,4 @@
-import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
+import { YMaps, Map, Placemark } from "@mr-igorinni/react-yandex-maps-fork";
 import { Link } from "react-router-dom";
 
 function PropertyMap({ properties }) {
