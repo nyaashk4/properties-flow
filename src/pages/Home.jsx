@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import PropertyList from "../components/PropertyList";
 import PropertyFilters from "../components/PropertyFilters";
 import { fetchProperties } from "../api/propertiesApi";
@@ -7,10 +7,13 @@ import { useFilter } from "../context/useFilter";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import PropertyMap from "../components/PropertyMap";
+import useDebounce from "../hooks/useDebounce";
+import { normalizeSearchQuery } from "../utils/searchAliases";
 import "./Home.css";
 
 function Home() {
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 300);
   const [currentPage, setCurrentPage] = useState(1);
   const {
     city,
@@ -55,7 +58,7 @@ function Home() {
     if (isInvalidPriceRange || isInvalidAreaRange) {
       return [];
     }
-    const normalizedSearch = search.trim().toLowerCase();
+    const normalizedSearch = normalizeSearchQuery(debouncedSearch);
 
     return data.filter((property) => {
       const matchesCity = city === "all" || property.city === city;
@@ -97,7 +100,7 @@ function Home() {
     data,
     city,
     rooms,
-    search,
+    debouncedSearch,
     maxPrice,
     minPrice,
     minArea,
@@ -105,6 +108,21 @@ function Home() {
     maxMetroMinutes,
     isInvalidPriceRange,
     isInvalidAreaRange,
+  ]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [
+    currentPage,
+    city,
+    rooms,
+    sort,
+    minPrice,
+    maxPrice,
+    minArea,
+    maxArea,
+    maxMetroMinutes,
+    debouncedSearch,
   ]);
 
   const sortedProperties = useMemo(() => {
@@ -148,8 +166,10 @@ function Home() {
   );
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * propertiesPerPage;
-  const endIndex = startIndex + propertiesPerPage;
-  const currentProperties = sortedProperties.slice(startIndex, endIndex);
+  const currentProperties = sortedProperties.slice(
+    startIndex,
+    startIndex + propertiesPerPage,
+  );
 
   const hasPropertiesInCity =
     city !== "all" && Boolean(data?.some((property) => property.city === city));
