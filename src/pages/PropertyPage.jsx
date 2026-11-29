@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProperty } from "../api/propertiesApi";
@@ -6,7 +7,7 @@ import useFavorites from "../hooks/useFavorites";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import formatRooms from "../utils/formatRooms";
-import { useState, useEffect } from "react";
+import IpotekaCalculator from "../components/IpotekaCalculator";
 
 function PropertyPage() {
   const { favorites, addFavorite, removeFavorite } = useFavorites();
@@ -247,6 +248,8 @@ function PropertyPage() {
               </div>
             )}
           </div>
+
+          <IpotekaCalculator price={data.price} />
 
           <button className="property-page-favorite" onClick={handleFavorite}>
             {isFavorite ? "❤️ В избранном" : "🤍 В избранное"}
