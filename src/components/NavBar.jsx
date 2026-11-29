@@ -10,7 +10,7 @@ function NavBar() {
     <header className="navbar">
       <div className="navbar-inner">
         <NavLink to="/" className="navbar-logo">
-          Flow
+          PropertyFlow
         </NavLink>
 
         <nav className="navbar-links">
@@ -31,6 +31,23 @@ function NavBar() {
           >
             Избранное
             <span className="favorites-count">{favorites.length}</span>
+          </NavLink>
+
+          <NavLink
+            to="/contacts"
+            className={({ isActive }) =>
+              isActive ? "navbar-link active" : "navbar-link"
+            }
+          >
+            Контакты
+          </NavLink>
+          <NavLink
+            to="/about"
+            className={({ isActive }) =>
+              isActive ? "navbar-link active" : "navbar-link"
+            }
+          >
+            О проекте
           </NavLink>
         </nav>
       </div>

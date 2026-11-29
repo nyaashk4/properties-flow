@@ -1,0 +1,130 @@
+.contacts-page {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.contacts-page h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.contacts-subtitle {
+  margin: 0 0 30px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+
+.contacts-info h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: var(--text-heading);
+}
+
+.contacts-info ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contacts-info li {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.contacts-info strong {
+  color: var(--text-heading);
+}
+
+.contacts-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.contacts-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.contacts-form input,
+.contacts-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+.contacts-form input:focus,
+.contacts-form textarea:focus {
+  border-color: var(--accent);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.contacts-submit {
+  align-self: flex-start;
+  padding: 12px 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-hover);
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.contacts-submit:hover {
+  background: var(--accent-hover);
+  border-color: var(--text-muted);
+}
+
+.contacts-success {
+  margin: 0;
+  color: var(--success);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .contacts-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contacts-submit {
+    width: 100%;
+  }
+}

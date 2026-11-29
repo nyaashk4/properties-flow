@@ -78,7 +78,7 @@ function PropertyCard({ property }) {
       </div>
 
       <div className="property-card-content">
-        <Link className="property-card-title" to={`/property/${property.id}`}>
+        <Link className="property-card-title" to={`/properties/${property.id}`}>
           {property.title}
         </Link>
 

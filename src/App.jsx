@@ -6,6 +6,9 @@ import Navbar from "./components/NavBar";
 import PropertyPage from "./pages/PropertyPage";
 import { FilterProvider } from "./context/FilterContext";
 import NotFoundPage from "./pages/NotFoundPage";
+import Footer from "./components/Footer";
+import Contacts from "./pages/Contacts";
+import About from "./pages/About";
 
 function App() {
   return (
@@ -17,7 +20,10 @@ function App() {
           <Route path="/properties/:id" element={<PropertyPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="*" element={<NotFoundPage />} />
+          <Route path="/contacts" element={<Contacts />} />
+          <Route path="/about" element={<About />} />
         </Routes>
+        <Footer />
       </FilterProvider>
     </BrowserRouter>
   );
