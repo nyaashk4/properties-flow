@@ -45,6 +45,7 @@ function PropertyCard({ property }) {
           <img
             src={currentImage}
             alt={property.title}
+            loading="lazy"
             onError={() => setImageError(true)}
           />
         )}

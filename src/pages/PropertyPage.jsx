@@ -149,6 +149,7 @@ function PropertyPage() {
               className="property-page-image"
               src={currentImage}
               alt={data.title}
+              loading="lazy"
               onError={() => setImageError(true)}
               onClick={() => setIsImageOpen(true)}
               style={{ cursor: "zoom-in" }}
@@ -197,7 +198,11 @@ function PropertyPage() {
                 }}
                 aria-label={`Выбрать фотографию ${index + 1}`}
               >
-                <img src={image} alt={`${data.title} — фото ${index + 1}`} />
+                <img
+                  src={image}
+                  alt={`${data.title} — фото ${index + 1}`}
+                  loading="lazy"
+                />
               </button>
             ))}
           </div>
