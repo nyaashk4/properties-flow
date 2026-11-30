@@ -2,9 +2,11 @@ import { NavLink } from "react-router-dom";
 import FavoritesContext from "../context/FavoritesContext";
 import { useContext } from "react";
 import "./Navbar.css";
+import { useAuth } from "../context/AuthContext";
 
 function NavBar() {
   const { favorites } = useContext(FavoritesContext);
+  const { isAuthenticated, user, logout } = useAuth();
 
   return (
     <header className="navbar">
@@ -50,6 +52,23 @@ function NavBar() {
             О проекте
           </NavLink>
         </nav>
+      </div>
+
+      <div className="navbar-auth">
+        {isAuthenticated ? (
+          <>
+            <NavLink to="/profile" className="navbar-link">
+              {user.name}
+            </NavLink>
+            <button type="button" className="navbar-link" onClick={logout}>
+              Выйти
+            </button>
+          </>
+        ) : (
+          <NavLink to="/login" className="navbar-link">
+            Войти
+          </NavLink>
+        )}
       </div>
     </header>
   );

@@ -9,6 +9,9 @@ import NotFoundPage from "./pages/NotFoundPage";
 import Footer from "./components/Footer";
 import Contacts from "./pages/Contacts";
 import About from "./pages/About";
+import Login from "./pages/Login";
+import Profile from "./pages/Profile";
+import RequireAuth from "./components/RequireAuth";
 
 function App() {
   return (
@@ -16,6 +19,15 @@ function App() {
       <FilterProvider>
         <Navbar />
         <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/profile"
+            element={
+              <RequireAuth>
+                <Profile />
+              </RequireAuth>
+            }
+          />
           <Route path="/" element={<Home />} />
           <Route path="/properties/:id" element={<PropertyPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
