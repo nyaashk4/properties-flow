@@ -87,6 +87,22 @@
   flex-shrink: 0;
 }
 
+.navbar-add-btn {
+  padding: 9px 16px;
+  background: var(--text-heading);
+  color: var(--bg-elevated);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.navbar-add-btn:hover {
+  opacity: 0.8;
+}
+
 .navbar-login {
   padding: 9px 20px;
   background: var(--text-heading);
@@ -160,25 +176,44 @@
   .navbar-inner {
     padding: 10px 12px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
+    justify-content: space-between;
   }
 
   .navbar-logo {
     order: 1;
+    font-size: 20px;
   }
 
   .navbar-auth {
     order: 2;
     margin-left: auto;
+    gap: 8px;
+  }
+
+  .navbar-logout {
+    display: none;
+  }
+
+  .navbar-add-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .navbar-login {
+    padding: 8px 14px;
+    font-size: 13px;
   }
 
   .navbar-links {
     order: 3;
     width: 100%;
+    flex: 1 1 100%;
     justify-content: flex-start;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     padding-bottom: 4px;
-    flex: none;
+    gap: 6px;
   }
 
   .navbar-links::-webkit-scrollbar {
@@ -188,6 +223,7 @@
   .navbar-link {
     padding: 6px 12px;
     font-size: 13px;
+    white-space: nowrap;
   }
 
   .navbar-user-name {
@@ -195,34 +231,6 @@
   }
 
   .navbar-user {
-    padding: 5px;
-  }
-}
-
-.navbar-add-btn {
-  padding: 9px 16px;
-  background: var(--text-heading);
-  color: var(--bg-elevated);
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: opacity 0.2s;
-  white-space: nowrap;
-}
-
-.navbar-add-btn:hover {
-  opacity: 0.8;
-}
-
-@media (max-width: 900px) {
-  .navbar-add-btn {
-    padding: 7px 12px;
-    font-size: 13px;
-  }
-
-  .navbar-login {
-    padding: 7px 14px;
-    font-size: 13px;
+    padding: 4px;
   }
 }
