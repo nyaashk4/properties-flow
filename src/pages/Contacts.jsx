@@ -15,11 +15,17 @@ function Contacts() {
 
   function validate() {
     const next = {};
-    if (form.name.trim().length < 2) next.name = "Введите имя";
-    if (!/^\S+@\S+\.\S+$/.test(form.email))
-      next.email = "Введите корректный email";
-    if (form.message.trim().length < 10)
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (form.name.trim().length < 2) {
+      next.name = "Введите имя";
+    }
+    if (!emailRegex.test(form.email)) {
+      next.email = "Введите корректный email (например, name@mail.ru)";
+    }
+    if (form.message.trim().length < 10) {
       next.message = "Сообщение должно быть не короче 10 символов";
+    }
     return next;
   }
 

@@ -20,7 +20,11 @@ function Login() {
 
   function validate() {
     const next = {};
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Введите корректный email";
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    
+    if (!emailRegex.test(form.email)) {
+      next.email = "Введите корректный email (например, name@mail.ru)";
+    }
     if (form.password.length < 4) next.password = "Пароль не короче 4 символов";
     return next;
   }
@@ -39,7 +43,9 @@ function Login() {
     <main className="login-page">
       <form className="login-form" onSubmit={handleSubmit} noValidate>
         <h1>Вход</h1>
-        <p className="login-subtitle">Войдите, чтобы сохранять объявления и управлять ими.</p>
+        <p className="login-subtitle">
+          Войдите, чтобы сохранять объявления и управлять ими.
+        </p>
 
         <label>
           Email
@@ -62,13 +68,18 @@ function Login() {
             onChange={handleChange}
             placeholder="••••••"
           />
-          {errors.password && <span className="field-error">{errors.password}</span>}
+          {errors.password && (
+            <span className="field-error">{errors.password}</span>
+          )}
         </label>
 
-        <button type="submit" className="login-submit">Войти</button>
+        <button type="submit" className="login-submit">
+          Войти
+        </button>
 
         <p className="login-note">
-          Это демо-вход: пароль не проверяется. Введите любой email и пароль от 4 символов.
+          Это демо-вход: пароль не проверяется. Введите любой email и пароль от
+          4 символов.
         </p>
       </form>
     </main>
