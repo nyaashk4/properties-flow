@@ -18,11 +18,12 @@ function NavBar() {
         <nav className="navbar-links">
           <NavLink
             to="/"
+            end
             className={({ isActive }) =>
               isActive ? "navbar-link active" : "navbar-link"
             }
           >
-            Недвижимость
+            Каталог
           </NavLink>
 
           <NavLink
@@ -36,39 +37,38 @@ function NavBar() {
           </NavLink>
 
           <NavLink
-            to="/contacts"
+            to="/profile"
             className={({ isActive }) =>
               isActive ? "navbar-link active" : "navbar-link"
             }
           >
-            Контакты
-          </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              isActive ? "navbar-link active" : "navbar-link"
-            }
-          >
-            О проекте
+            Мои объявления
           </NavLink>
         </nav>
-      </div>
 
-      <div className="navbar-auth">
-        {isAuthenticated ? (
-          <>
-            <NavLink to="/profile" className="navbar-link">
-              {user.name}
-            </NavLink>
-            <button type="button" className="navbar-link" onClick={logout}>
-              Выйти
-            </button>
-          </>
-        ) : (
-          <NavLink to="/login" className="navbar-link">
-            Войти
+        <div className="navbar-auth">
+          <NavLink to="/add-property" className="navbar-add-btn">
+            + Разместить
           </NavLink>
-        )}
+
+          {isAuthenticated ? (
+            <>
+              <NavLink to="/profile" className="navbar-user">
+                <span className="navbar-avatar">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="navbar-user-name">{user.name}</span>
+              </NavLink>
+              <button type="button" className="navbar-logout" onClick={logout}>
+                Выйти
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" className="navbar-login">
+              Войти
+            </NavLink>
+          )}
+        </div>
       </div>
     </header>
   );

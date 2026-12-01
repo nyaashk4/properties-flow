@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProperty } from "../api/propertiesApi";
 import "./PropertyPage.css";
 import useFavorites from "../hooks/useFavorites";
+import useUserProperties from "../hooks/useUserProperties";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import formatRooms from "../utils/formatRooms";
@@ -11,25 +12,35 @@ import IpotekaCalculator from "../components/IpotekaCalculator";
 
 function PropertyPage() {
   const { favorites, addFavorite, removeFavorite } = useFavorites();
-
+  const { properties: userProperties } = useUserProperties();
   const navigate = useNavigate();
-
   const { id } = useParams();
 
   const [imageError, setImageError] = useState(false);
-
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
   const [isImageOpen, setIsImageOpen] = useState(false);
 
-  const { data, isLoading, error } = useQuery({
+  const userProperty = useMemo(() => {
+    return userProperties.find((p) => String(p.id) === String(id));
+  }, [userProperties, id]);
+
+  const {
+    data: apiData,
+    isLoading: isApiLoading,
+    error: apiError,
+  } = useQuery({
     queryKey: ["property", id],
     queryFn: () => fetchProperty(id),
+    enabled: !userProperty,
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
     retry: (failureCount, error) =>
       error.message !== "NOT_FOUND" && failureCount < 3,
   });
+
+  const data = userProperty || apiData;
+  const isLoading = !userProperty && isApiLoading;
+  const error = userProperty ? null : apiError;
 
   const imageCount = data?.images?.length
     ? data.images.length
@@ -47,21 +58,17 @@ function PropertyPage() {
 
       if (event.key === "ArrowLeft" && imageCount > 1) {
         event.preventDefault();
-
         setCurrentImageIndex((prev) =>
           prev === 0 ? imageCount - 1 : prev - 1,
         );
-
         setImageError(false);
       }
 
       if (event.key === "ArrowRight" && imageCount > 1) {
         event.preventDefault();
-
         setCurrentImageIndex((prev) =>
           prev === imageCount - 1 ? 0 : prev + 1,
         );
-
         setImageError(false);
       }
     }
@@ -77,7 +84,6 @@ function PropertyPage() {
     if (!isImageOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
 
     return () => {
@@ -106,6 +112,11 @@ function PropertyPage() {
       />
     );
   }
+
+  if (!data) {
+    return null;
+  }
+
   const images = data.images?.length
     ? data.images
     : data.image
@@ -113,7 +124,6 @@ function PropertyPage() {
       : [];
 
   const currentImage = images[currentImageIndex];
-
   const isFavorite = favorites.some((favorite) => favorite.id === data.id);
 
   function handleFavorite() {
@@ -133,6 +143,7 @@ function PropertyPage() {
     setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
     setImageError(false);
   }
+
   return (
     <main className="property-page-wrapper">
       <button className="property-back" onClick={() => navigate(-1)}>
@@ -212,7 +223,9 @@ function PropertyPage() {
         <div className="property-page-content">
           <h1 className="property-page-title">{data.title}</h1>
 
-          <p className="property-page-location">{data.city}</p>
+          <p className="property-page-location">
+            {data.city}, {data.district}
+          </p>
           <p className="property-page-description">{data.description}</p>
 
           <div className="property-page-details">

@@ -12,10 +12,13 @@ import About from "./pages/About";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import RequireAuth from "./components/RequireAuth";
+import ScrollToTop from "./components/ScrollToTop";
+import AddProperty from "./pages/AddProperty";
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <FilterProvider>
         <Navbar />
         <Routes>
@@ -25,6 +28,14 @@ function App() {
             element={
               <RequireAuth>
                 <Profile />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/add-property"
+            element={
+              <RequireAuth>
+                <AddProperty />
               </RequireAuth>
             }
           />

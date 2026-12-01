@@ -8,6 +8,7 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import PropertyMap from "../components/PropertyMap";
 import useDebounce from "../hooks/useDebounce";
+import useUserProperties from "../hooks/useUserProperties";
 import { normalizeSearchQuery } from "../utils/searchAliases";
 import "./Home.css";
 
@@ -15,6 +16,8 @@ function Home() {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 300);
   const [currentPage, setCurrentPage] = useState(1);
+  const { properties: userProperties } = useUserProperties();
+
   const {
     city,
     rooms,
@@ -38,31 +41,31 @@ function Home() {
     queryFn: fetchProperties,
   });
 
+  const allProperties = useMemo(() => {
+    return [...(data || []), ...userProperties];
+  }, [data, userProperties]);
+
   const cities = useMemo(
-    () => (data ? [...new Set(data.map((property) => property.city))] : []),
-    [data],
+    () => [...new Set(allProperties.map((property) => property.city))],
+    [allProperties],
   );
 
   const roomOptions = useMemo(
     () =>
-      data
-        ? [...new Set(data.map((property) => property.rooms))].sort(
-            (a, b) => a - b,
-          )
-        : [],
-    [data],
+      [...new Set(allProperties.map((property) => property.rooms))].sort(
+        (a, b) => a - b,
+      ),
+    [allProperties],
   );
 
   const filteredProperties = useMemo(() => {
-    if (!data) return [];
     if (isInvalidPriceRange || isInvalidAreaRange) {
       return [];
     }
     const normalizedSearch = normalizeSearchQuery(debouncedSearch);
 
-    return data.filter((property) => {
+    return allProperties.filter((property) => {
       const matchesCity = city === "all" || property.city === city;
-
       const matchesRooms = rooms === "all" || property.rooms === Number(rooms);
 
       const matchesSearch =
@@ -77,7 +80,6 @@ function Home() {
         minPrice === "" || property.price >= Number(minPrice) * 1_000_000;
 
       const matchesMinArea = minArea === "" || property.area >= Number(minArea);
-
       const matchesMaxArea = maxArea === "" || property.area <= Number(maxArea);
 
       const matchesMetro =
@@ -97,7 +99,7 @@ function Home() {
       );
     });
   }, [
-    data,
+    allProperties,
     city,
     rooms,
     debouncedSearch,
@@ -131,15 +133,12 @@ function Home() {
     if (sort === "LowToHighProp") {
       result.sort((a, b) => a.price - b.price);
     }
-
     if (sort === "HighToLowProp") {
       result.sort((a, b) => b.price - a.price);
     }
-
     if (sort === "LowToHighArea") {
       result.sort((a, b) => a.area - b.area);
     }
-
     if (sort === "HighToLowArea") {
       result.sort((a, b) => b.area - a.area);
     }
@@ -166,13 +165,12 @@ function Home() {
   );
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * propertiesPerPage;
-  const currentProperties = sortedProperties.slice(
-    startIndex,
-    startIndex + propertiesPerPage,
-  );
+  const endIndex = startIndex + propertiesPerPage;
+  const currentProperties = sortedProperties.slice(startIndex, endIndex);
 
   const hasPropertiesInCity =
-    city !== "all" && Boolean(data?.some((property) => property.city === city));
+    city !== "all" &&
+    Boolean(allProperties.some((property) => property.city === city));
 
   function handleShowAllInCity() {
     setSearch("");
@@ -197,12 +195,12 @@ function Home() {
       <section className="home-header">
         <div>
           <h1>Недвижимость</h1>
-
           <p>
             Найдено объектов: <strong>{sortedProperties.length}</strong>
           </p>
         </div>
       </section>
+
       <div className="property-search">
         <input
           type="search"
@@ -214,27 +212,31 @@ function Home() {
           }}
         />
       </div>
+
       <PropertyFilters
         cities={cities}
         roomOptions={roomOptions}
         onFilterChange={() => setCurrentPage(1)}
       />
+
       {isInvalidAreaRange ? (
         <div className="empty-results">
           <h2>Проверьте диапазон площади</h2>
-
           <p>Минимальное значение не может быть больше максимального.</p>
         </div>
       ) : isInvalidPriceRange ? (
         <div className="empty-results">
           <h2>Проверьте диапазон цены</h2>
-
           <p>Минимальное значение не может быть больше максимального.</p>
         </div>
       ) : sortedProperties.length > 0 ? (
         <>
           <PropertyList properties={currentProperties} />
-          <PropertyMap properties={sortedProperties} />
+
+          <div id="map" style={{ scrollMarginTop: "90px" }}>
+            <PropertyMap properties={sortedProperties} />
+          </div>
+
           <div className="pagination">
             {safePage > 1 ? (
               <button
@@ -244,9 +246,11 @@ function Home() {
                 Назад
               </button>
             ) : null}
+
             <p className="pagination-info">
               Страница {safePage} из {totalPages}
             </p>
+
             {safePage < totalPages ? (
               <button
                 className="pagination-btn"
