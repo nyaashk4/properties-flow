@@ -208,22 +208,26 @@
   .navbar-links {
     order: 3;
     width: 100%;
-    flex: 1 1 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px;
-    gap: 6px;
-  }
-
-  .navbar-links::-webkit-scrollbar {
-    display: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    padding-bottom: 0;
+    overflow-x: hidden;
   }
 
   .navbar-link {
-    padding: 6px 12px;
-    font-size: 13px;
+    flex: 1;
+    justify-content: center;
+    padding: 8px 2px;
+    font-size: 12px;
     white-space: nowrap;
+  }
+
+  .favorites-count {
+    margin-left: 2px;
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
   }
 
   .navbar-user-name {
