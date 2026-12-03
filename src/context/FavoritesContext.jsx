@@ -1,4 +1,4 @@
-import { createContext, useReducer, useEffect } from "react";
+import { createContext, useReducer, useEffect, useMemo } from "react";
 import favoritesReducer from "../reducers/favoritesReducer";
 
 const FavoritesContext = createContext([]);
@@ -24,8 +24,10 @@ export function FavoritesProvider({ children }) {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
 
+  const value = useMemo(() => ({ favorites, dispatch }), [favorites]);
+
   return (
-    <FavoritesContext.Provider value={{ favorites, dispatch }}>
+    <FavoritesContext.Provider value={value}>
       {children}
     </FavoritesContext.Provider>
   );

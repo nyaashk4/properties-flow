@@ -1,11 +1,14 @@
+import { useState } from "react";
 import "./PropertyCard.css";
 import { Link } from "react-router-dom";
 import useFavorites from "../hooks/useFavorites";
+import { useCompare } from "../context/CompareContext";
 import formatRooms from "../utils/formatRooms";
-import { useState } from "react";
 
 function PropertyCard({ property }) {
   const { favorites, addFavorite, removeFavorite } = useFavorites();
+  const { isCompared, addCompare, removeCompare } = useCompare();
+  const compared = isCompared(property.id);
 
   const isFavorite = favorites.some((favorite) => favorite.id === property.id);
 
@@ -22,6 +25,10 @@ function PropertyCard({ property }) {
 
   function handleFavorite() {
     isFavorite ? removeFavorite(property.id) : addFavorite(property);
+  }
+
+  function handleCompare() {
+    compared ? removeCompare(property.id) : addCompare(property);
   }
 
   function handlePrevImage() {
@@ -109,6 +116,14 @@ function PropertyCard({ property }) {
           aria-pressed={isFavorite}
         >
           {isFavorite ? "❤️ В избранном" : "🤍 В избранное"}
+        </button>
+
+        <button
+          type="button"
+          className={`property-card-compare ${compared ? "active" : ""}`}
+          onClick={handleCompare}
+        >
+          {compared ? "✓ В сравнении" : "Сравнить"}
         </button>
       </div>
     </article>

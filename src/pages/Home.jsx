@@ -10,12 +10,17 @@ import PropertyMap from "../components/PropertyMap";
 import useDebounce from "../hooks/useDebounce";
 import useUserProperties from "../hooks/useUserProperties";
 import { normalizeSearchQuery } from "../utils/searchAliases";
+import { useSearchParams } from "react-router-dom";
 import "./Home.css";
 
 function Home() {
-  const [search, setSearch] = useState("");
-  const debouncedSearch = useDebounce(search, 300);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const currentPage = Number(searchParams.get("page")) || 1;
+  const search = searchParams.get("q") || "";
+
+  const [inputValue, setInputValue] = useState(search);
+  const debouncedSearch = useDebounce(inputValue, 300);
+
   const { properties: userProperties } = useUserProperties();
 
   const {
@@ -113,6 +118,40 @@ function Home() {
   ]);
 
   useEffect(() => {
+    setSearchParams(
+      (prev) => {
+        const currentQ = prev.get("q") || "";
+        if (currentQ === debouncedSearch) return prev;
+
+        const next = new URLSearchParams(prev);
+        if (debouncedSearch) {
+          next.set("q", debouncedSearch);
+        } else {
+          next.delete("q");
+        }
+        next.delete("page");
+        return next;
+      },
+      { replace: true },
+    );
+  }, [debouncedSearch, setSearchParams]);
+
+  const setCurrentPage = (page) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (page > 1) {
+          next.set("page", page.toString());
+        } else {
+          next.delete("page");
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [
     currentPage,
@@ -173,13 +212,13 @@ function Home() {
     Boolean(allProperties.some((property) => property.city === city));
 
   function handleShowAllInCity() {
-    setSearch("");
-    setRooms("all");
+    setInputValue("");
     setCurrentPage(1);
+    setRooms("all");
   }
 
   function handleResetSearch() {
-    setSearch("");
+    setInputValue("");
     setCurrentPage(1);
   }
 
@@ -205,11 +244,8 @@ function Home() {
         <input
           type="search"
           placeholder="Поиск по названию, городу или району..."
-          value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-            setCurrentPage(1);
-          }}
+          value={inputValue}
+          onChange={(event) => setInputValue(event.target.value)}
         />
       </div>
 

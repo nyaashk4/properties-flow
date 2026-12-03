@@ -5,6 +5,7 @@ import {
   useMemo,
   useCallback,
 } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const FilterContext = createContext();
 
@@ -99,34 +100,75 @@ function readSavedFilters() {
 }
 
 export function FilterProvider({ children }) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [savedFilters] = useState(readSavedFilters);
 
-  const [city, setCity] = useState(savedFilters?.city || "all");
+  const city = searchParams.get("city") || savedFilters?.city || "all";
+  const rooms = searchParams.get("rooms") || savedFilters?.rooms || "all";
+  const sort = searchParams.get("sort") || savedFilters?.sort || "default";
+  const maxPrice = searchParams.get("maxPrice") || savedFilters?.maxPrice || "";
+  const minPrice = searchParams.get("minPrice") || savedFilters?.minPrice || "";
+  const minArea = searchParams.get("minArea") || savedFilters?.minArea || "";
+  const maxArea = searchParams.get("maxArea") || savedFilters?.maxArea || "";
+  const maxMetroMinutes =
+    searchParams.get("maxMetroMinutes") ||
+    savedFilters?.maxMetroMinutes ||
+    "all";
 
-  const [rooms, setRooms] = useState(savedFilters?.rooms || "all");
+  const setFilter = useCallback(
+    (key, value, defaultValue) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (value === defaultValue || value === "") {
+            next.delete(key);
+          } else {
+            next.set(key, value);
+          }
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
 
-  const [sort, setSort] = useState(savedFilters?.sort || "default");
-
-  const [maxPrice, setMaxPrice] = useState(savedFilters?.maxPrice || "");
-  const [minPrice, setMinPrice] = useState(savedFilters?.minPrice || "");
-
-  const [minArea, setMinArea] = useState(savedFilters?.minArea || "");
-  const [maxArea, setMaxArea] = useState(savedFilters?.maxArea || "");
-
-  const [maxMetroMinutes, setMaxMetroMinutes] = useState(
-    savedFilters?.maxMetroMinutes || "all",
+  const setCity = useCallback(
+    (val) => setFilter("city", val, "all"),
+    [setFilter],
+  );
+  const setRooms = useCallback(
+    (val) => setFilter("rooms", val, "all"),
+    [setFilter],
+  );
+  const setSort = useCallback(
+    (val) => setFilter("sort", val, "default"),
+    [setFilter],
+  );
+  const setMaxPrice = useCallback(
+    (val) => setFilter("maxPrice", val, ""),
+    [setFilter],
+  );
+  const setMinPrice = useCallback(
+    (val) => setFilter("minPrice", val, ""),
+    [setFilter],
+  );
+  const setMinArea = useCallback(
+    (val) => setFilter("minArea", val, ""),
+    [setFilter],
+  );
+  const setMaxArea = useCallback(
+    (val) => setFilter("maxArea", val, ""),
+    [setFilter],
+  );
+  const setMaxMetroMinutes = useCallback(
+    (val) => setFilter("maxMetroMinutes", val, "all"),
+    [setFilter],
   );
 
   const resetFilters = useCallback(() => {
-    setCity("all");
-    setRooms("all");
-    setSort("default");
-    setMaxPrice("");
-    setMinPrice("");
-    setMinArea("");
-    setMaxArea("");
-    setMaxMetroMinutes("all");
-  }, []);
+    setSearchParams({}, { replace: true });
+  }, [setSearchParams]);
 
   useEffect(() => {
     localStorage.setItem(
@@ -182,6 +224,14 @@ export function FilterProvider({ children }) {
       minArea,
       maxArea,
       maxMetroMinutes,
+      setCity,
+      setRooms,
+      setSort,
+      setMaxPrice,
+      setMinPrice,
+      setMinArea,
+      setMaxArea,
+      setMaxMetroMinutes,
       resetFilters,
     ],
   );

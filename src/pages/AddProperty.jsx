@@ -1,25 +1,49 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import useUserProperties from "../hooks/useUserProperties";
 import "./AddProperty.css";
 
 function AddProperty() {
   const { user } = useAuth();
-  const { addProperty } = useUserProperties();
+  const { showToast } = useToast();
+  const { properties, addProperty, updateProperty } = useUserProperties();
   const navigate = useNavigate();
+  const { id } = useParams();
 
-  const [form, setForm] = useState({
-    title: "",
-    city: "",
-    district: "",
-    price: "",
-    rooms: "1",
-    area: "",
-    metroMinutes: "",
-    type: "Вторичное жильё",
-    image: "",
-    description: "",
+  const isEditMode = Boolean(id);
+  const existingProperty = properties.find((p) => String(p.id) === String(id));
+
+  const [form, setForm] = useState(() => {
+    if (isEditMode && existingProperty) {
+      return {
+        title: existingProperty.title || "",
+        city: existingProperty.city || "",
+        district: existingProperty.district || "",
+        price: existingProperty.price ? String(existingProperty.price) : "",
+        rooms: existingProperty.rooms ? String(existingProperty.rooms) : "1",
+        area: existingProperty.area ? String(existingProperty.area) : "",
+        metroMinutes: existingProperty.metroMinutes
+          ? String(existingProperty.metroMinutes)
+          : "",
+        type: existingProperty.type || "Вторичное жильё",
+        image: existingProperty.image || "",
+        description: existingProperty.description || "",
+      };
+    }
+    return {
+      title: "",
+      city: "",
+      district: "",
+      price: "",
+      rooms: "1",
+      area: "",
+      metroMinutes: "",
+      type: "Вторичное жильё",
+      image: "",
+      description: "",
+    };
   });
 
   const [errors, setErrors] = useState({});
@@ -37,8 +61,13 @@ function AddProperty() {
     if (!form.district.trim()) next.district = "Укажите район";
     if (Number(form.price) <= 0) next.price = "Цена должна быть больше 0";
     if (Number(form.area) <= 0) next.area = "Площадь должна быть больше 0";
-    if (!form.image.trim().startsWith("http"))
-      next.image = "Введите ссылку на фото (http...)";
+
+    if (!form.image.trim()) {
+      next.image = "Вставьте ссылку на фото";
+    } else if (!form.image.trim().startsWith("http")) {
+      next.image = "Ссылка должна начинаться с http:// или https://";
+    }
+
     return next;
   }
 
@@ -48,8 +77,7 @@ function AddProperty() {
     setErrors(next);
 
     if (Object.keys(next).length === 0) {
-      const newProperty = {
-        id: Date.now(),
+      const propertyData = {
         title: form.title,
         city: form.city,
         district: form.district,
@@ -58,21 +86,37 @@ function AddProperty() {
         area: Number(form.area),
         metroMinutes: form.metroMinutes ? Number(form.metroMinutes) : undefined,
         type: form.type,
-        image: form.image,
-        images: [form.image],
+        image: form.image.trim(),
+        images: [form.image.trim()],
         description: form.description,
-        isUserCreated: true,
-        author: user.name,
       };
 
-      addProperty(newProperty);
+      if (isEditMode) {
+        updateProperty(existingProperty.id, propertyData);
+        showToast("Объявление успешно обновлено");
+      } else {
+        addProperty({
+          id: Date.now(),
+          ...propertyData,
+          isUserCreated: true,
+          author: user.name,
+        });
+        showToast("Объявление опубликовано");
+      }
+
       navigate("/profile");
     }
   }
 
+  if (isEditMode && !existingProperty) {
+    return <div className="empty-results">Объявление не найдено</div>;
+  }
+
   return (
     <main className="add-property-page">
-      <h1>Разместить объявление</h1>
+      <h1>
+        {isEditMode ? "Редактировать объявление" : "Разместить объявление"}
+      </h1>
       <form className="add-property-form" onSubmit={handleSubmit} noValidate>
         <div className="form-row">
           <label>
@@ -174,12 +218,12 @@ function AddProperty() {
             </select>
           </label>
           <label>
-            Ссылка на фото
+            Ссылка на фотографию
             <input
               name="image"
               value={form.image}
               onChange={handleChange}
-              placeholder="https://..."
+              placeholder="https://images.unsplash.com/..."
             />
             {errors.image && (
               <span className="field-error">{errors.image}</span>
@@ -199,7 +243,7 @@ function AddProperty() {
         </label>
 
         <button type="submit" className="submit-btn">
-          Опубликовать
+          {isEditMode ? "Сохранить изменения" : "Опубликовать"}
         </button>
       </form>
     </main>

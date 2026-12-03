@@ -221,3 +221,32 @@
     height: 190px;
   }
 }
+
+.property-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.property-card-compare {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.property-card-compare:hover {
+  background: var(--bg-hover);
+}
+
+.property-card-compare.active {
+  background: var(--bg-hover);
+  border-color: var(--text-heading);
+}

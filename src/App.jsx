@@ -14,6 +14,8 @@ import Profile from "./pages/Profile";
 import RequireAuth from "./components/RequireAuth";
 import ScrollToTop from "./components/ScrollToTop";
 import AddProperty from "./pages/AddProperty";
+import ComparePage from "./pages/ComparePage";
+import CompareBar from "./components/CompareBar";
 
 function App() {
   return (
@@ -22,7 +24,14 @@ function App() {
       <FilterProvider>
         <Navbar />
         <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/properties/:id" element={<PropertyPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/contacts" element={<Contacts />} />
+          <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
+
           <Route
             path="/profile"
             element={
@@ -39,14 +48,19 @@ function App() {
               </RequireAuth>
             }
           />
-          <Route path="/" element={<Home />} />
-          <Route path="/properties/:id" element={<PropertyPage />} />
-          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route
+            path="/edit-property/:id"
+            element={
+              <RequireAuth>
+                <AddProperty />
+              </RequireAuth>
+            }
+          />
+
           <Route path="*" element={<NotFoundPage />} />
-          <Route path="/contacts" element={<Contacts />} />
-          <Route path="/about" element={<About />} />
         </Routes>
         <Footer />
+        <CompareBar />
       </FilterProvider>
     </BrowserRouter>
   );

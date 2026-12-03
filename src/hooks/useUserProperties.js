@@ -47,6 +47,19 @@ export default function useUserProperties() {
     [storageKey],
   );
 
+  const updateProperty = useCallback(
+    (id, updatedProperty) => {
+      if (!storageKey) return;
+      const current = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      const updated = current.map((item) =>
+        item.id === id ? { ...item, ...updatedProperty } : item,
+      );
+      localStorage.setItem(storageKey, JSON.stringify(updated));
+      emitChange();
+    },
+    [storageKey],
+  );
+
   const removeProperty = useCallback(
     (id) => {
       if (!storageKey) return;
@@ -60,5 +73,5 @@ export default function useUserProperties() {
     [storageKey],
   );
 
-  return { properties, addProperty, removeProperty };
+  return { properties, addProperty, updateProperty, removeProperty };
 }

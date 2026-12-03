@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import AuthContext from "./AuthContext";
 
 export function AuthProvider({ children }) {
@@ -23,12 +23,15 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  const value = {
-    user,
-    isAuthenticated: Boolean(user),
-    login,
-    logout,
-  };
+  const value = useMemo(
+    () => ({
+      user,
+      isAuthenticated: Boolean(user),
+      login,
+      logout,
+    }),
+    [user],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

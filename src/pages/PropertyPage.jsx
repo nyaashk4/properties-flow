@@ -199,7 +199,7 @@ function PropertyPage() {
           <div className="property-page-thumbnails">
             {images.map((image, index) => (
               <button
-                key={image}
+                key={`${image}-${index}`}
                 type="button"
                 className={`property-page-thumbnail ${
                   currentImageIndex === index ? "active" : ""
