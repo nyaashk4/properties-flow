@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import useUserProperties from "../hooks/useUserProperties";
 import useFavorites from "../hooks/useFavorites";
 import formatRooms from "../utils/formatRooms";
@@ -9,6 +10,12 @@ function Profile() {
   const { user, logout } = useAuth();
   const { properties, removeProperty } = useUserProperties();
   const { favorites } = useFavorites();
+  const { showToast } = useToast();
+
+  function handleRemove(id) {
+    removeProperty(id);
+    showToast("Объявление удалено", "error");
+  }
 
   return (
     <main className="profile-page">
@@ -62,7 +69,6 @@ function Profile() {
                       </div>
                     )}
                   </div>
-
                   <div className="my-listing-body">
                     <h3 className="my-listing-title">{item.title}</h3>
                     <p className="my-listing-location">
@@ -81,14 +87,21 @@ function Profile() {
                   </div>
                 </Link>
 
-                <button
-                  type="button"
-                  className="my-listing-remove"
-                  onClick={() => removeProperty(item.id)}
-                  aria-label="Удалить объявление"
-                >
-                  Удалить
-                </button>
+                <div className="my-listing-actions">
+                  <Link
+                    to={`/edit-property/${item.id}`}
+                    className="my-listing-edit"
+                  >
+                    Изменить
+                  </Link>
+                  <button
+                    type="button"
+                    className="my-listing-remove"
+                    onClick={() => handleRemove(item.id)}
+                  >
+                    Удалить
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

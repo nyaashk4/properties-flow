@@ -220,7 +220,7 @@
   line-height: 1.3;
   overflow: hidden;
   display: -webkit-box;
-  line-clamp: 2;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 
@@ -263,22 +263,45 @@
   letter-spacing: -0.3px;
 }
 
-.my-listing-remove {
-  flex-shrink: 0;
-  align-self: center;
+.my-listing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
   margin: 0 16px 0 8px;
+  flex-shrink: 0;
+}
+
+.my-listing-edit {
   padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg-hover);
+  color: var(--text-heading);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.my-listing-edit:hover {
+  background: var(--text-heading);
+  color: var(--bg-elevated);
+  border-color: var(--text-heading);
+}
+
+.my-listing-remove {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+  transition: all 0.2s;
 }
 
 .my-listing-remove:hover {
@@ -328,15 +351,20 @@
 
   .my-listing-image {
     width: 100%;
-    height: 180px;
+    height: 200px;
   }
 
   .my-listing-body {
     padding: 14px;
   }
 
-  .my-listing-remove {
+  .my-listing-actions {
+    flex-direction: row;
     margin: 0 14px 14px;
-    align-self: stretch;
+  }
+
+  .my-listing-edit,
+  .my-listing-remove {
+    flex: 1;
   }
 }
