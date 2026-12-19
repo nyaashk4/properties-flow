@@ -66,7 +66,15 @@ export function FilterProvider({ children }) {
 
   const resetFilters = useCallback(() => {
     localStorage.removeItem("filters");
-    setSearchParams({}, { replace: true });
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams();
+        const q = prev.get("q");
+        if (q) next.set("q", q);
+        return next;
+      },
+      { replace: true },
+    );
   }, [setSearchParams]);
 
   const value = useMemo(
