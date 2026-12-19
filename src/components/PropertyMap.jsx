@@ -1,5 +1,4 @@
 import { YMaps, Map, Placemark } from "@mr-igorinni/react-yandex-maps-fork";
-import { Link } from "react-router-dom";
 
 function PropertyMap({ properties }) {
   const center = [55.751244, 37.618423]; // Москва
