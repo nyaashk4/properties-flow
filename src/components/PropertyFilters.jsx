@@ -1,7 +1,7 @@
 import { useFilter } from "../context/useFilter";
 import "./PropertyFilters.css";
 
-function PropertyFilters({ cities, roomOptions, onFilterChange }) {
+function PropertyFilters({ cities, roomOptions }) {
   const {
     city,
     setCity,
@@ -25,13 +25,11 @@ function PropertyFilters({ cities, roomOptions, onFilterChange }) {
   function handleChange(setter) {
     return (event) => {
       setter(event.target.value);
-      onFilterChange();
     };
   }
 
   function handleReset() {
     resetFilters();
-    onFilterChange();
   }
 
   const isInvalidPriceRange =

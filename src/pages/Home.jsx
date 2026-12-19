@@ -27,7 +27,6 @@ function Home() {
     city,
     rooms,
     sort,
-    setRooms,
     maxPrice,
     minPrice,
     minArea,
@@ -213,13 +212,30 @@ function Home() {
 
   function handleShowAllInCity() {
     setInputValue("");
-    setCurrentPage(1);
-    setRooms("all");
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams();
+        const currentCity = prev.get("city");
+        if (currentCity && currentCity !== "all") {
+          next.set("city", currentCity);
+        }
+        return next;
+      },
+      { replace: true },
+    );
   }
 
   function handleResetSearch() {
     setInputValue("");
-    setCurrentPage(1);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("q");
+        next.delete("page");
+        return next;
+      },
+      { replace: true },
+    );
   }
 
   if (isLoading) {
@@ -249,11 +265,7 @@ function Home() {
         />
       </div>
 
-      <PropertyFilters
-        cities={cities}
-        roomOptions={roomOptions}
-        onFilterChange={() => setCurrentPage(1)}
-      />
+      <PropertyFilters cities={cities} roomOptions={roomOptions} />
 
       {isInvalidAreaRange ? (
         <div className="empty-results">

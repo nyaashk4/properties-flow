@@ -62,10 +62,10 @@ function AddProperty() {
     if (Number(form.price) <= 0) next.price = "Цена должна быть больше 0";
     if (Number(form.area) <= 0) next.area = "Площадь должна быть больше 0";
 
-    if (!form.image.trim()) {
-      next.image = "Вставьте ссылку на фото";
-    } else if (!form.image.trim().startsWith("http")) {
-      next.image = "Ссылка должна начинаться с http:// или https://";
+    const img = form.image.trim();
+    if (!img) next.image = "Вставьте ссылку на фото";
+    else if (!img.startsWith("http") && !img.startsWith("/images/")) {
+      next.image = "Ссылка должна начинаться с http(s):// или /images/";
     }
 
     return next;

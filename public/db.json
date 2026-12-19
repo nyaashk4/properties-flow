@@ -12,12 +12,14 @@
       "type": "Вторичное жильё",
       "lat": 55.7943,
       "lng": 37.6751,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-1.jpg",
       "description": "Светлая двухкомнатная квартира с отдельной спальней и просторной гостиной. Рядом находятся парк «Сокольники», магазины и кафе.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -32,12 +34,14 @@
       "type": "Вторичное жильё",
       "lat": 55.7312,
       "lng": 37.5804,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-2.jpg",
       "description": "Компактная квартира в престижном районе Москвы. Современная отделка, удобная планировка и развитая инфраструктура.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -52,12 +56,14 @@
       "type": "Новостройка",
       "lat": 55.7018,
       "lng": 37.5134,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-3.jpg",
       "description": "Трёхкомнатная квартира с просторной гостиной и отдельными спальнями. Подходит для семейной жизни.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -72,12 +78,14 @@
       "type": "Студия",
       "lat": 59.9874,
       "lng": 30.2901,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-4.jpg",
       "description": "Светлая студия с открытой планировкой и панорамными окнами.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -92,12 +100,14 @@
       "type": "Вторичное жильё",
       "lat": 55.7821,
       "lng": 49.2015,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-5.jpg",
       "description": "Уютная квартира с просторной кухней-гостиной и отдельной спальней.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -111,12 +121,14 @@
       "type": "Новостройка",
       "lat": 43.5962,
       "lng": 39.7234,
-      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+      "image": "/images/flat-1.jpg",
       "description": "Просторная квартира с современной отделкой, тремя комнатами и террасой.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -131,12 +143,14 @@
       "type": "Вторичное жильё",
       "lat": 56.8412,
       "lng": 60.5821,
-      "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
+      "image": "/images/flat-2.jpg",
       "description": "Практичная квартира с отдельной комнатой и функциональной кухней.",
       "images": [
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -151,12 +165,14 @@
       "type": "Вторичное жильё",
       "lat": 56.3212,
       "lng": 44.0051,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-3.jpg",
       "description": "Просторная квартира с тремя комнатами и большой общей зоной.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -170,12 +186,14 @@
       "type": "Вторичное жильё",
       "lat": 54.7101,
       "lng": 20.5103,
-      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+      "image": "/images/flat-4.jpg",
       "description": "Двухкомнатная квартира с удобной планировкой и пространством для комфортной жизни.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -190,12 +208,14 @@
       "type": "Новостройка",
       "lat": 55.7298,
       "lng": 37.5712,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-5.jpg",
       "description": "Квартира бизнес-класса с просторной кухней-гостиной и современной отделкой.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -210,12 +230,14 @@
       "type": "Вторичное жильё",
       "lat": 55.7412,
       "lng": 37.6541,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-1.jpg",
       "description": "Небольшая студия с функциональной планировкой для одного человека.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -230,12 +252,14 @@
       "type": "Вторичное жильё",
       "lat": 55.6633,
       "lng": 37.5621,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-2.jpg",
       "description": "Семейная квартира с тремя комнатами, просторной кухней и местом для хранения.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -250,12 +274,14 @@
       "type": "Новостройка",
       "lat": 55.6489,
       "lng": 37.7412,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-3.jpg",
       "description": "Современная квартира с отдельной спальней и светлой гостиной.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -270,12 +296,14 @@
       "type": "Вторичное жильё",
       "lat": 59.9412,
       "lng": 30.2612,
-      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+      "image": "/images/flat-4.jpg",
       "description": "Двухкомнатная квартира с просторной гостиной и видом на город.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -290,12 +318,14 @@
       "type": "Вторичное жильё",
       "lat": 59.9421,
       "lng": 30.3354,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-5.jpg",
       "description": "Просторная квартира с высокими потолками и классической планировкой.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -310,12 +340,14 @@
       "type": "Студия",
       "lat": 59.9641,
       "lng": 30.3121,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-1.jpg",
       "description": "Компактная студия с современным интерьером и удобной планировкой.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -330,12 +362,14 @@
       "type": "Новостройка",
       "lat": 59.8912,
       "lng": 30.3121,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-2.jpg",
       "description": "Светлая квартира с просторной кухней и отдельной спальней.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -350,12 +384,14 @@
       "type": "Новостройка",
       "lat": 55.7881,
       "lng": 49.1211,
-      "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
+      "image": "/images/flat-3.jpg",
       "description": "Студия с современным интерьером и удобным расположением.",
       "images": [
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -370,12 +406,14 @@
       "type": "Вторичное жильё",
       "lat": 55.8121,
       "lng": 49.1512,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-4.jpg",
       "description": "Просторная квартира с отдельными спальнями и большой гостиной.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -390,12 +428,14 @@
       "type": "Вторичное жильё",
       "lat": 55.7512,
       "lng": 49.1812,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-5.jpg",
       "description": "Функциональная квартира с отдельной комнатой и балконом.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -410,12 +450,14 @@
       "type": "Новостройка",
       "lat": 55.7921,
       "lng": 49.2212,
-      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+      "image": "/images/flat-1.jpg",
       "description": "Четырёхкомнатная квартира с просторными помещениями для большой семьи.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -429,12 +471,14 @@
       "type": "Студия",
       "lat": 43.4212,
       "lng": 39.9212,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-2.jpg",
       "description": "Небольшая квартира с открытой планировкой и светлым интерьером.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -448,12 +492,14 @@
       "type": "Вторичное жильё",
       "lat": 43.5821,
       "lng": 39.7712,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-3.jpg",
       "description": "Двухкомнатная квартира с просторной гостиной и видом на горный пейзаж.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -467,12 +513,14 @@
       "type": "Новостройка",
       "lat": 43.6012,
       "lng": 39.7312,
-      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+      "image": "/images/flat-4.jpg",
       "description": "Большая квартира с четырьмя комнатами и просторной террасой.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -486,12 +534,14 @@
       "type": "Вторичное жильё",
       "lat": 43.9012,
       "lng": 39.3312,
-      "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
+      "image": "/images/flat-5.jpg",
       "description": "Уютная квартира с удобной планировкой и спокойным окружением.",
       "images": [
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -506,12 +556,14 @@
       "type": "Студия",
       "lat": 56.8312,
       "lng": 60.6012,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-1.jpg",
       "description": "Компактная студия с современной отделкой и функциональной планировкой.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -526,12 +578,14 @@
       "type": "Новостройка",
       "lat": 56.8412,
       "lng": 60.6212,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-2.jpg",
       "description": "Трёхкомнатная квартира с отдельными спальнями и большой кухней-гостиной.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -546,12 +600,14 @@
       "type": "Вторичное жильё",
       "lat": 56.8212,
       "lng": 60.6412,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-3.jpg",
       "description": "Квартира с готовым ремонтом, отдельной спальней и удобной кухней.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -566,12 +622,14 @@
       "type": "Новостройка",
       "lat": 56.8512,
       "lng": 60.5912,
-      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+      "image": "/images/flat-4.jpg",
       "description": "Большая квартира с отдельным кабинетом и просторной гостиной.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -586,12 +644,14 @@
       "type": "Студия",
       "lat": 56.3112,
       "lng": 44.0112,
-      "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
+      "image": "/images/flat-5.jpg",
       "description": "Небольшая студия с удобной планировкой для одного человека.",
       "images": [
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -606,12 +666,14 @@
       "type": "Вторичное жильё",
       "lat": 56.2612,
       "lng": 43.9112,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-1.jpg",
       "description": "Светлая квартира с отдельной спальней и просторной гостиной.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -626,12 +688,14 @@
       "type": "Новостройка",
       "lat": 56.3412,
       "lng": 43.8612,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-2.jpg",
       "description": "Трёхкомнатная квартира с просторной кухней и отдельными спальнями.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     },
     {
@@ -646,12 +710,14 @@
       "type": "Вторичное жильё",
       "lat": 56.2912,
       "lng": 44.0312,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-3.jpg",
       "description": "Уютная квартира с отдельной комнатой и балконом.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f"
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg"
       ]
     },
     {
@@ -665,12 +731,14 @@
       "type": "Студия",
       "lat": 54.7212,
       "lng": 20.4912,
-      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      "image": "/images/flat-4.jpg",
       "description": "Компактная студия с современным интерьером и удобной планировкой.",
       "images": [
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg"
       ]
     },
     {
@@ -684,12 +752,14 @@
       "type": "Вторичное жильё",
       "lat": 54.7101,
       "lng": 20.5103,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-5.jpg",
       "description": "Трёхкомнатная квартира с большой гостиной и отдельными спальнями.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg"
       ]
     },
     {
@@ -703,12 +773,14 @@
       "type": "Вторичное жильё",
       "lat": 54.7001,
       "lng": 20.5303,
-      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      "image": "/images/flat-1.jpg",
       "description": "Уютная квартира с удобной планировкой и развитой инфраструктурой.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-1.jpg",
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg"
       ]
     },
     {
@@ -722,12 +794,14 @@
       "type": "Новостройка",
       "lat": 54.7312,
       "lng": 20.4812,
-      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
+      "image": "/images/flat-2.jpg",
       "description": "Просторная квартира с современной планировкой.",
       "images": [
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498f",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        "/images/flat-2.jpg",
+        "/images/flat-3.jpg",
+        "/images/flat-4.jpg",
+        "/images/flat-5.jpg",
+        "/images/flat-1.jpg"
       ]
     }
   ]
